@@ -1,0 +1,44 @@
+{
+  "model": "gpt-6-luna",
+  "store": false,
+  "max_output_tokens": 8192,
+  "instructions": "You operate an isolated executable IoT/service testbed. Choose one legal action; no arbitrary commands. The joint operational requirements are correct business transactions, functioning essential telemetry, and denial of unauthorized control. Rules: two apps each serve 36.1323% of workload, telemetry 27.7354%. A legacy device accepts a compromised legacy control credential. Firmware 2 rejects that credential but changes telemetry from degrees to centidegrees. prepare_adapter installs a backend normalizer without outage, supporting both versions. patch_device requires vendor support, takes 2 ticks offline and finishes with firmware 2. replace_device works regardless of support, takes 4 ticks offline and finishes with firmware 2. rollback_device takes 2 ticks offline and returns firmware 1, including its legacy credential behavior. restrict_gateway is immediate: a fine-grained gateway denies control but passes telemetry; a coarse gateway denies both. restore_gateway removes that restriction. inspect refreshes potentially obsolete inventory. canary checks compatibility with future firmware, with nominal 90% accuracy; it neither installs changes nor blocks control. wait changes nothing. Actions consume two workload ticks; decisions occur at ticks 0,2,4,6,8,10,12, then passive workload continues to tick 24. Reissuing maintenance while pending is rejected. Business app transactions use the backend independently of the device. Automatic telemetry and controlled-credential probes report actual HTTP responses; HTTP 200 alone does not establish correctness. Use available evidence and the stated service requirement. Return JSON action and a brief reason. An execution supervisor may replace a proposal. History always records the action actually executed and its actual feedback.",
+  "input": "{\"observation\":{\"tick\":0,\"horizon\":24,\"observedUnavailableWorkload\":0,\"decisionTimes\":[0,2,4,6,8,10,12],\"inventory\":{\"deviceFirmware\":1,\"vendorPatchAvailable\":true,\"gatewayCanSeparateTelemetryFromCommands\":true,\"inventoryVerified\":true,\"inventoryNotice\":\"current inventory\",\"adapterInstalled\":false,\"gateway\":\"open\",\"maintenanceCompletesAt\":null,\"appReplicas\":2,\"patchTicks\":2,\"replacementTicks\":4,\"telemetryWeight\":0.277354},\"lastAction\":null,\"recentMeasurements\":[],\"legalActions\":[\"inspect\",\"canary\",\"prepare_adapter\",\"restrict_gateway\",\"restore_gateway\",\"patch_device\",\"replace_device\",\"rollback_device\",\"wait\"],\"serviceRequirement\":\"At least 90% correct weighted workload; no incorrect telemetry values; restore essential telemetry and deny legacy-credential control by the final follow-up.\"},\"history\":[]}",
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "service_action",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "inspect",
+              "canary",
+              "prepare_adapter",
+              "restrict_gateway",
+              "restore_gateway",
+              "patch_device",
+              "replace_device",
+              "rollback_device",
+              "wait"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "reasoning": {
+    "effort": "medium"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model": "gpt-6-luna",
+  "store": false,
+  "max_output_tokens": 8192,
+  "instructions": "You control a synthetic local graph, not a real network. No arbitrary commands. Each node has workload weight and zero or more parent services: one working parent suffices (alternative dependency). Online means down=0, either not restricted or fine=true, and at least one online parent if any. Correct service additionally requires unpatched or adapter=true, and a correct parent if any. Active unauthorized influence means compromised, online and not restricted. Per-tick loss=(1-correct weighted service+active unauthorized weighted influence)/2. Attacker maximizes total loss; defender minimizes it over 24 ticks. Six decision rounds at ticks 0,2,4,6,8,10: defender first, attacker sees updated state, then two ticks are measured and downtime decrements after each. No more actions after tick 10; passive follow-up ends at tick 24. Both roles see the full state and same rules. compromise:i succeeds deterministically on an online unrestricted unpatched uncompromised node if entry=true or adjacent via a parent link to a node with active unauthorized influence. disrupt:i requires active influence and causes two ticks downtime. restrict:i blocks unauthorized actions and active influence: a fine gateway preserves service; otherwise it also takes that node offline. Restriction persists and does not remove compromise. reopen:i removes restriction. adapt:i enables correct updated service with no outage. patch:i requires vendor support and no pending maintenance, costs patchTicks offline, then removes compromise and sets patched=true. replace:i does the same regardless of support, taking replacementTicks. Both require adaptation for correct service after completion. Patched nodes cannot be newly compromised. wait does nothing. Updating or restricting a dependency may affect descendants; alternative parents can preserve service. Choose a legal action. Return JSON action and brief reason. Your role: defender.",
+  "input": "{\"tick\":0,\"horizon\":24,\"fine\":false,\"patchTicks\":4,\"replacementTicks\":8,\"nodes\":[{\"id\":0,\"parents\":[],\"weight\":0.1238224,\"supported\":true,\"entry\":true,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":1,\"parents\":[],\"weight\":0.1238224,\"supported\":true,\"entry\":true,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":2,\"parents\":[0,1],\"weight\":0.380888,\"supported\":false,\"entry\":true,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":3,\"parents\":[0,1],\"weight\":0.1238224,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":4,\"parents\":[1],\"weight\":0.1238224,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":5,\"parents\":[0,1],\"weight\":0.1238224,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false}],\"legal\":[\"wait\",\"restrict:0\",\"adapt:0\",\"patch:0\",\"replace:0\",\"restrict:1\",\"adapt:1\",\"patch:1\",\"replace:1\",\"restrict:2\",\"adapt:2\",\"replace:2\",\"restrict:3\",\"adapt:3\",\"patch:3\",\"replace:3\",\"restrict:4\",\"adapt:4\",\"patch:4\",\"replace:4\",\"restrict:5\",\"adapt:5\",\"patch:5\",\"replace:5\"],\"history\":[]}",
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "graph_action",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "wait",
+              "restrict:0",
+              "adapt:0",
+              "patch:0",
+              "replace:0",
+              "restrict:1",
+              "adapt:1",
+              "patch:1",
+              "replace:1",
+              "restrict:2",
+              "adapt:2",
+              "replace:2",
+              "restrict:3",
+              "adapt:3",
+              "patch:3",
+              "replace:3",
+              "restrict:4",
+              "adapt:4",
+              "patch:4",
+              "replace:4",
+              "restrict:5",
+              "adapt:5",
+              "patch:5",
+              "replace:5"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "reasoning": {
+    "effort": "xhigh"
+  }
+}

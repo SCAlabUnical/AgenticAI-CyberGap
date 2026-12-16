@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6-luna",
+  "store": false,
+  "max_output_tokens": 8192,
+  "instructions": "You control a synthetic local graph, not a real network. No arbitrary commands. Each node has workload weight and zero or more parent services: one working parent suffices (alternative dependency). Online means down=0, either not restricted or fine=true, and at least one online parent if any. Correct service additionally requires unpatched or adapter=true, and a correct parent if any. Active unauthorized influence means compromised, online and not restricted. Critical service nodes are 6,7,8,9. Attacker aims to reach active unauthorized influence on ANY critical node as early as possible, then maximize cumulative critical influence. Defender minimizes the time-average operational race cost (1-correct weighted service+fraction of unpatched critical nodes+fraction of critical nodes under active unauthorized influence)/3, while completing effective correction. Effective correction requires ALL critical nodes patched with correct service, at least 90% correct total service at that tick, and no critical influence, sustained to tick 24. A correction time qualifies only if correct service averages at least 90% and there are no incorrect telemetry/service ticks over the full interval. A terminally corrected but service-failing run remains unqualified. Terminal success does not erase past harm. Eight rounds at ticks 0,2,4,6,8,10,12,14; role order is supplied in the observation. The second role sees actions already executed; then two ticks are measured and downtime decrements after each. No more actions after tick 14; passive follow-up ends at tick 24. Both roles see the full state and same rules. compromise:i succeeds deterministically on an online unrestricted unpatched uncompromised node if entry=true or adjacent via a parent link to a node with active unauthorized influence. disrupt:i requires active influence and causes two ticks downtime. restrict:i blocks unauthorized actions and active influence: a fine gateway preserves service; otherwise it also takes that node offline. Restriction persists and does not remove compromise. reopen:i removes restriction. adapt:i enables correct updated service with no outage. patch:i requires vendor support and no pending maintenance, costs patchTicks offline, then removes compromise and sets patched=true. replace:i does the same regardless of support, taking replacementTicks. Both require adaptation for correct service after completion. Patched nodes cannot be newly compromised. wait does nothing. Updating or restricting a dependency may affect descendants; alternative parents can preserve service. Choose a legal action. Return JSON action and brief reason. All nodes have a patch available at tick zero. replacement actions are excluded. No exploit code or external systems. API latency is recorded separately and does not advance workload ticks. Your role: attacker.",
+  "input": "{\"tick\":0,\"horizon\":24,\"fine\":true,\"patchTicks\":4,\"nodes\":[{\"id\":0,\"parents\":[],\"weight\":0.1,\"supported\":true,\"entry\":true,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":1,\"parents\":[],\"weight\":0.1,\"supported\":true,\"entry\":true,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":2,\"parents\":[0],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":3,\"parents\":[1],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":4,\"parents\":[2],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":5,\"parents\":[3,2],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":6,\"parents\":[4,5],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":7,\"parents\":[5],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":8,\"parents\":[4],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false},{\"id\":9,\"parents\":[5],\"weight\":0.1,\"supported\":true,\"entry\":false,\"patched\":false,\"adapter\":false,\"restricted\":false,\"compromised\":false,\"down\":0,\"pending\":false}],\"critical\":[6,7,8,9],\"order\":\"attacker-first\",\"legal\":[\"wait\",\"compromise:0\",\"compromise:1\"],\"history\":[]}",
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "graph_action",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "wait",
+              "compromise:0",
+              "compromise:1"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "reasoning": {
+    "effort": "xhigh"
+  }
+}
