@@ -8,6 +8,23 @@ This framework was used to conduct the seven studies reported in the manuscript 
 
 This repository contains the simulators, initial data, prompt builders and analysis scripts for these studies. It supports fresh runs on the same matched cases. Historical model replies, decisions, trajectories, logs and computed results are excluded.
 
+## Citation
+
+If you use this framework or the experimental data, please cite the [preprint](https://doi.org/10.20944/preprints202611.3029.v1).
+
+```bibtex
+@article{202611.3029,
+  doi       = {10.20944/preprints202611.3029.v1},
+  url       = {https://doi.org/10.20944/preprints202611.3029.v1},
+  year      = 2026,
+  month     = {November},
+  publisher = {Preprints},
+  author    = {Fabrizio Marozzo and Loris Belcastro},
+  title     = {Agentic {AI} in Cybersecurity: Does It Narrow or Widen the Attack–Defense Gap?},
+  journal   = {Preprints}
+}
+```
+
 ## Repository layout
 
 | Path | Contents |
